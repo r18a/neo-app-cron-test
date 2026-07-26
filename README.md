@@ -5,12 +5,16 @@ Simple callback monitor untuk melihat hasil NEO Cron secara realtime. Aplikasi h
 ## Menjalankan
 
 ```powershell
+$env:HOST="127.0.0.1"
+$env:PORT="4400"
 node server.js
 ```
 
 Buka `http://127.0.0.1:4400`.
 
 Tidak ada simulator atau data dummy. Riwayat hanya terisi saat endpoint benar-benar dipanggil, dan akan kosong kembali saat server restart. Run history menampilkan enam item per halaman; data berikutnya tersedia melalui pagination.
+
+Untuk deployment, aplikasi menggunakan `0.0.0.0:80` secara default. `Dockerfile` juga mengekspos port `80`.
 
 ## Konfigurasi NEO Cron
 
@@ -38,3 +42,16 @@ Jika `CRON_TOKEN` diisi, tambahkan:
 ```
 
 Schedule `* * * * *` mengikuti format lima field Kubernetes CronJob dan berjalan setiap satu menit.
+
+## Docker
+
+```bash
+docker build -t neo-app-cron-test .
+docker run --rm -p 80:80 neo-app-cron-test
+```
+
+Health check:
+
+```text
+GET /api/status
+```

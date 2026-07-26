@@ -1,0 +1,14 @@
+FROM node:20-alpine
+
+WORKDIR /app
+
+COPY package.json server.js ./
+COPY public ./public
+
+ENV NODE_ENV=production
+ENV HOST=0.0.0.0
+ENV PORT=80
+
+EXPOSE 80
+
+CMD ["node", "server.js"]

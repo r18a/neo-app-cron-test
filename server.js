@@ -6,8 +6,8 @@ import { randomUUID } from "node:crypto";
 
 const root = fileURLToPath(new URL(".", import.meta.url));
 const publicRoot = join(root, "public");
-const host = process.env.HOST || "127.0.0.1";
-const port = Number(process.env.PORT || 4400);
+const host = process.env.HOST || "0.0.0.0";
+const port = Number(process.env.PORT || 80);
 const maxRuns = Math.max(10, Number(process.env.MAX_RUNS || 100));
 const cronToken = process.env.CRON_TOKEN || "";
 const startedAt = new Date();
