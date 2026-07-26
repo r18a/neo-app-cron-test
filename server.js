@@ -144,7 +144,7 @@ const server = createServer(async (request, response) => {
     sendJson(response, 200, {
       status: "healthy",
       startedAt: startedAt.toISOString(),
-      schedule: "* * * * *",
+      schedule: "0 */6 * * *",
       timezone: "Asia/Jakarta"
     });
     return;

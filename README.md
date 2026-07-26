@@ -20,8 +20,8 @@ Untuk deployment, aplikasi menggunakan `0.0.0.0:80` secara default. `Dockerfile`
 
 | Field | Value |
 |---|---|
-| Cron name | `cron-every-minute` |
-| Schedule | `* * * * *` |
+| Cron name | `cron-every-6-hours` |
+| Schedule | `0 */6 * * *` |
 | Timezone | `Asia/Jakarta` |
 | Concurrency | `Forbid` |
 | Timeout seconds | `55` |
@@ -41,7 +41,7 @@ Jika `CRON_TOKEN` diisi, tambahkan:
 -H "Authorization: Bearer YOUR_TOKEN"
 ```
 
-Schedule `* * * * *` mengikuti format lima field Kubernetes CronJob dan berjalan setiap satu menit.
+Schedule `0 */6 * * *` mengikuti format lima field Kubernetes CronJob dan berjalan pada menit ke-0 setiap enam jam: 00:00, 06:00, 12:00, dan 18:00 di timezone `Asia/Jakarta`.
 
 ## Docker
 
