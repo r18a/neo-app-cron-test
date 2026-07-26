@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="light">
+    <title>NEO Cron Run Monitor</title>
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="NEO home">
+        <span class="brand-mark">N</span>
+        <span>NEO App</span>
+      </a>
+      <div class="environment"><span></span> Production</div>
+    </header>
+
+    <main class="page-shell">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <span>Projects</span><b>/</b><span>test-project</span><b>/</b><strong>NEO Cron</strong>
+      </nav>
+
+      <section class="hero">
+        <div class="hero-copy">
+          <div class="eyebrow">Managed resource</div>
+          <h1><span class="clock-icon" aria-hidden="true"></span> Cron run monitor</h1>
+          <p>Receive, inspect, and verify callbacks from NEO Cron without losing long payloads outside the page.</p>
+        </div>
+        <div class="live-state"><i></i><span>Live updates</span></div>
+      </section>
+
+      <section class="summary-grid" aria-label="Cron summary">
+        <article class="summary-card">
+          <span>Schedule</span>
+          <strong class="mono">* * * * *</strong>
+          <small>Every minute · Asia/Jakarta</small>
+        </article>
+        <article class="summary-card">
+          <span>Last run</span>
+          <strong id="last-run">Waiting for first run</strong>
+          <small id="last-run-detail">No callback received yet</small>
+        </article>
+        <article class="summary-card">
+          <span>Successful runs</span>
+          <strong id="success-count">0</strong>
+          <small id="run-count-detail">0 callbacks retained</small>
+        </article>
+        <article class="summary-card">
+          <span>Monitor state</span>
+          <strong id="monitor-state">Waiting</strong>
+          <small id="refresh-status">Not refreshed yet</small>
+        </article>
+      </section>
+
+      <section class="content-grid">
+        <article class="panel runs-panel">
+          <header class="panel-header">
+            <div>
+              <h2>Run history</h2>
+              <p>Newest callback appears first.</p>
+            </div>
+            <button id="refresh-button" type="button"><span>Refresh</span></button>
+          </header>
+          <div class="table-scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>Run</th>
+                  <th>Received</th>
+                  <th>Source</th>
+                  <th>Duration</th>
+                  <th>Status</th>
+                  <th aria-label="Open detail"></th>
+                </tr>
+              </thead>
+              <tbody id="runs-body"></tbody>
+            </table>
+            <div class="empty-state" id="empty-state">
+              <span class="empty-clock" aria-hidden="true"></span>
+              <strong>Waiting for a cron callback</strong>
+              <p>A result will appear only after NEO Cron calls this endpoint.</p>
+            </div>
+          </div>
+          <footer class="pagination" id="pagination" hidden>
+            <span id="pagination-summary">Showing 0–0 of 0</span>
+            <div>
+              <button id="previous-page" type="button" aria-label="Previous page">Previous</button>
+              <span id="pagination-page">Page 1 of 1</span>
+              <button id="next-page" type="button" aria-label="Next page">Next</button>
+            </div>
+          </footer>
+        </article>
+
+        <aside class="panel configuration-panel">
+          <header class="panel-header">
+            <div>
+              <h2>NEO Cron configuration</h2>
+              <p>Values to enter in Configure NEO Cron.</p>
+            </div>
+          </header>
+          <dl class="config-list">
+            <div><dt>Cron name</dt><dd>cron-every-minute</dd></div>
+            <div><dt>Schedule</dt><dd class="mono">* * * * *</dd></div>
+            <div><dt>Timezone</dt><dd>Asia/Jakarta</dd></div>
+            <div><dt>Concurrency</dt><dd>Forbid</dd></div>
+            <div><dt>Timeout seconds</dt><dd>55</dd></div>
+            <div><dt>Run mode</dt><dd>HTTP endpoint</dd></div>
+          </dl>
+          <div class="endpoint-box">
+            <span>Endpoint URL</span>
+            <div><code id="endpoint-value">/api/cron</code><button id="copy-button" type="button">Copy</button></div>
+            <small>Use a publicly reachable URL when configuring NEO Cron.</small>
+          </div>
+          <div class="notice notice--info">
+            <strong>Real callbacks only</strong>
+            <p>No dummy runs are generated. An empty history means this server has not received a request from NEO Cron since it started.</p>
+          </div>
+        </aside>
+      </section>
+
+      <section class="panel payload-panel">
+        <header class="panel-header">
+          <div>
+            <h2>Selected run payload</h2>
+            <p>Payloads wrap and scroll inside this panel, never outside the layout.</p>
+          </div>
+          <span class="selection-label" id="selection-label">No run selected</span>
+        </header>
+        <pre id="payload-view" tabindex="-1">Select a run from the table to inspect its callback payload.</pre>
+      </section>
+    </main>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="/app.js" defer></script>
+  </body>
+</html>
